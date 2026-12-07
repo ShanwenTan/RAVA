@@ -124,6 +124,7 @@ repository, export its checkpoint as described above. Base model downloads are l
 
 ## Contributors
 
+- [@ShanwenTan](https://github.com/ShanwenTan)
 - [@Hooccee](https://github.com/Hooccee)
 
 ## Acknowledgements and license
