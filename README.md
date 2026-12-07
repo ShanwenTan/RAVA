@@ -4,7 +4,7 @@ Official implementation of **Rethinking Visual Credit Assignment in Multimodal R
 
 Shanwen Tan, Haoxiang Cao, Yiwei Fu, Wei Ju, Deyi Ji, Qi Zhu, Chaoqun Wang, and Shaofeng Zhang
 
-[Overview](#overview) · [Main Results](#main-results) · [Installation](#installation) · [Training](#training) · [Evaluation](#evaluation-and-checkpoint-export) · [Citation](#citation)
+[Overview](#overview) · [Main Results](#main-results) · [Installation](#installation) · [Training](#training) · [Evaluation](#evaluation-and-checkpoint-export)
 
 ## Overview
 
@@ -26,25 +26,9 @@ regularization coefficient **τ = 0.12**. See [Method and configuration](docs/ME
 
 ## Main Results
 
-Results below are reproduced from **Tables 2 and 3 of the paper**. Benchmark entries report
-**mean accuracy@8 ± standard deviation (%)**, with decoding temperature **1.0** and eight
-runs with distinct random seeds. **Avg.** is the paper-reported macro-average over eight benchmarks.
-
-| Backbone | RAVA-I Avg. (%) | RAVA-C Avg. (%) |
-| --- | ---: | ---: |
-| Qwen3-VL-4B | 69.2 | **69.8** |
-| Qwen3-VL-8B | 71.7 | **72.3** |
-| Qwen3-VL-32B | 78.4 | **78.8** |
-
-### Qwen3-VL-4B and Qwen3-VL-8B
-
 [![Table 2: complete comparison on MathVerse, DynaMath, MMK12, Geo3K, MathVision, We-Math, LogicVista, and MMMU-Pro at 4B and 8B scales.](assets/main-results-4b-8b.png)](assets/main-results-4b-8b.png)
 
-### Qwen3-VL-32B
-
 [![Table 3: complete comparison on eight multimodal reasoning benchmarks at the Qwen3-VL-32B scale.](assets/main-results-32b.png)](assets/main-results-32b.png)
-
-Click either table to view the complete paper-reported results at full resolution.
 
 ## Installation
 
@@ -137,18 +121,6 @@ The separate `scripts/evaluate.sh` entry point runs training-time validation, no
 Trained checkpoint download links are not currently provided. To evaluate a model trained with this
 repository, export its checkpoint as described above. Base model downloads are listed in
 [data and base models](docs/DATA.md).
-
-## Citation
-
-```bibtex
-@inproceedings{tan2027rethinking,
-  title     = {Rethinking Visual Credit Assignment in Multimodal Reinforcement Learning},
-  author    = {Tan, Shanwen and Cao, Haoxiang and Fu, Yiwei and Ju, Wei and
-               Ji, Deyi and Zhu, Qi and Wang, Chaoqun and Zhang, Shaofeng},
-  booktitle = {AAAI Conference on Artificial Intelligence},
-  year      = {2027}
-}
-```
 
 ## Acknowledgements and license
 
