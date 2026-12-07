@@ -1,0 +1,116 @@
+data:
+  train_files: ${oc.env:TRAIN_DATA}
+  val_files: ${oc.env:VAL_DATA}
+  prompt_key: problem
+  answer_key: answer
+  image_key: images
+  max_prompt_length: 4096
+  max_response_length: 8192
+  rollout_batch_size: 384
+  val_batch_size: 512
+  format_prompt: examples/prompts/reasoning.jinja
+  override_chat_template: null
+  shuffle: true
+  seed: 1
+  max_pixels: 1003520
+  min_pixels: 200704
+  filter_overlong_prompts: true
+algorithm:
+  adv_estimator: group_relative
+  disable_kl: true
+  use_kl_loss: true
+  kl_penalty: low_var_kl
+  kl_coef: 0.01
+  online_filtering: true
+  filter_key: accuracy
+  filter_low: 0.01
+  filter_high: 0.99
+  use_entropy_selection: false
+  use_visual_allocation: true
+  top_p_perception_tokens: 0.4
+  use_advantage_shaping: true
+  advantage_scaling_min: 0.9
+  use_entropy_penalty: true
+  entropy_penalty_coef: 0.12
+worker:
+  actor:
+    clip_ratio_low: 0.2
+    clip_ratio_high: 0.28
+    dynamic_batching: false
+    global_batch_size: 128
+    micro_batch_size_per_device_for_update: 4
+    micro_batch_size_per_device_for_experience: 16
+    max_grad_norm: 1.0
+    padding_free: true
+    ulysses_size: 1
+    transport_regularization_start: 0.12
+    transport_regularization_end: 0.12
+    regularization_anneal_steps: -1
+    diagnostic_weight_cap_ratio: 4.0
+    credit_schedule: C
+    competitor_k: 5
+    solver_iterations: 128
+    solver_tolerance: 2.0e-05
+    use_context_propagation: false
+    model:
+      model_path: ${oc.env:MODEL_PATH}
+      enable_gradient_checkpointing: true
+      trust_remote_code: true
+      freeze_vision_tower: false
+    optim:
+      lr: 1.0e-06
+      weight_decay: 0.01
+      strategy: adamw_bf16
+      lr_warmup_ratio: 0.0
+      warmup_style: constant
+    fsdp:
+      torch_dtype: bf16
+      enable_full_shard: true
+      enable_cpu_offload: false
+      enable_rank0_init: true
+    offload:
+      offload_params: true
+      offload_optimizer: true
+  rollout:
+    n: 8
+    temperature: 1.0
+    top_p: 0.99
+    gpu_memory_utilization: 0.85
+    enforce_eager: false
+    enable_chunked_prefill: false
+    tensor_parallel_size: 1
+    max_num_batched_tokens: 12289
+    limit_images: 0
+    val_override_config:
+      temperature: 1.0
+      n: 8
+  ref:
+    dynamic_batching: false
+    fsdp:
+      torch_dtype: bf16
+      enable_full_shard: true
+      enable_cpu_offload: false
+      enable_rank0_init: true
+    offload:
+      offload_params: false
+  reward:
+    reward_type: batch
+    reward_function: examples/rewards/math.py:compute_score_wo_format
+trainer:
+  max_try_make_batch: -1
+  total_epochs: 1
+  max_steps: 130
+  project_name: visual-allocation
+  experiment_name: ${oc.env:RUN_NAME,allocation-c}
+  logger:
+  - console
+  nnodes: 1
+  n_gpus_per_node: 8
+  val_freq: 5
+  val_before_train: false
+  val_only: false
+  val_generations_to_log: 3
+  save_freq: 10
+  save_limit: 2
+  find_last_checkpoint: false
+  save_checkpoint_path: ${oc.env:OUTPUT_DIR,outputs/allocation-c}

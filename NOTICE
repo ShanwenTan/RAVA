@@ -1,0 +1,15 @@
+RAVA
+
+The distributed runtime includes modified code from veRL and EasyR1 under
+Apache-2.0. Original third-party copyright and license headers are retained.
+Additional notices in source identify ByteDance, Meta Platforms, and other
+third-party contributors. The runtime namespace, configuration surface,
+allocation methods, and standalone packaging have been modified.
+
+Upstream framework sources:
+https://github.com/volcengine/verl
+https://github.com/hiyouga/EasyR1
+Algorithmic utility adaptations also originate from:
+https://github.com/huggingface/trl
+https://github.com/deepspeedai/DeepSpeed
+https://github.com/meta-llama/llama-cookbook
