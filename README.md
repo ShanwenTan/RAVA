@@ -122,6 +122,10 @@ Trained checkpoint download links are not currently provided. To evaluate a mode
 repository, export its checkpoint as described above. Base model downloads are listed in
 [data and base models](docs/DATA.md).
 
+## Contributors
+
+- [@Hooccee](https://github.com/Hooccee)
+
 ## Acknowledgements and license
 
 This implementation builds on open-source multimodal training infrastructure. Third-party
